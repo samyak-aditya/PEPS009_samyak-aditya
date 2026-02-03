@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Live Character Counter</title>
+    <style>
+        textarea {
+            width: 50%;
+            height: 150px;
+            padding: 10px;
+            font-size: 16px;
+            border: 2px solid #ccc;
+            border-radius: 4px;
+        }
+        #char-count {
+            margin-top: 10px;
+            font-size: 16px;
+            font-weight: bold;
+        }
+        .normal {
+            color: black;
+        }
+        .exceeded {
+            color: red;
+        }
+    </style>
+</head>
+<body>
+    <textarea id="text" placeholder="Type something... (max 100 characters)"></textarea>
+    <p id="char-count" class="normal">0 / 100</p>
+
+    <script>
+        const textarea = document.getElementById('text');
+        const charCountDisplay = document.getElementById('char-count');
+
+        const MAX_LIMIT = 100;
+
+        textarea.addEventListener('input', () => {
+            const currentCount = textarea.value.length;
+
+            charCountDisplay.innerText = `${currentCount} / ${MAX_LIMIT}`;
+
+            if (currentCount > MAX_LIMIT) {
+                charCountDisplay.classList.remove('normal');
+                charCountDisplay.classList.add('exceeded');
+            } else {
+                charCountDisplay.classList.remove('exceeded');
+                charCountDisplay.classList.add('normal');
+            }
+        });
+    </script>
+</body>
+</html>

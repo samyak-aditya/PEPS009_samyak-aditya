@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <button id="btn">Click</button>
+    <p id="count">0</p>
+    <script>
+        const createClickCounter = () => {
+            let count = 0;
+            let onTimeOut = false;
+
+            return {
+                handleClick: () => {
+                    if (onTimeOut) {
+                        return;
+                    }
+
+                    count++;
+                    document.getElementById('count').innerText = count;
+
+                    onTimeOut = true;
+
+                    setTimeout(() => {
+                        onTimeOut = false;
+                    }, 1000);
+                },
+                getCount: () => count
+            };
+        };
+        const clickCounter = createClickCounter();
+
+        document.getElementById('btn').addEventListener('click', () => {
+            clickCounter.handleClick();
+        });
+    </script>
+</body>
+
+</html>
