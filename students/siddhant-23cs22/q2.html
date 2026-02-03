@@ -1,0 +1,69 @@
+<!-- 
+Question 2:Live Character Counter
+Problem Statement
+
+You are given a textarea and a paragraph element.
+Write JavaScript code to implement a live character counter.
+
+Requirements
+
+Display the live character count as the user types.
+
+The maximum character limit is 100.
+
+When the character count exceeds 100, the count text should turn red.
+
+When the count is within the limit, the color should return to normal.
+
+Starter HTML
+<textarea id="text"></textarea>
+<p id="char-count">0 / 100</p>
+
+Constraints
+
+Use JavaScript event listeners.
+
+Do not use inline HTML event handlers.
+
+Update the UI dynamically.
+
+Expected Behavior
+
+Typing updates the count immediately.
+
+Clearing text resets the count.
+
+Color change reflects whether the limit is exceeded. -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Question 2</title>
+</head>
+<body>
+    <textarea id="text"></textarea>
+    <p id="charscount">0/100</p>
+
+    <script>
+        const textarea=document.getElementById('text');
+        const charsDisplay=document.getElementById('charscount');
+        const MAX_CHARS=100;
+
+        function CharacterCount(){
+            const currentLength=textarea.value.length;
+
+            charsDisplay.textContent=`${currentLength} / ${MAX_CHARS}`;
+
+            if(currentLength> MAX_CHARS){
+                charsDisplay.style.color='red';
+            }else{
+                charsDisplay.style.color='black';
+            }
+        }
+
+        textarea.addEventListener('input',CharacterCount);
+    </script>
+</body>
+</html>
