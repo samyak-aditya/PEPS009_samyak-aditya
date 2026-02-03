@@ -59,5 +59,3 @@ greetOnce();
 greetOnce();
 greetOnce();
 
-console.log(x);
-let x =10;
