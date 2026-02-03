@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<body>
+  <div>
+  <h1>Counter </h1>
+  <br><br>
+  <button id="btn">Click</button>
+  <br><br>
+  <p id="count">0</p>
+  </div>
+  <script>
+    let button = document.getElementById('btn');
+    let count= document.getElementById('count');
+    let c=0;
+    let flag =false;
+    button.addEventListener("click",()=>{
+      if(flag)return;
+      flag=true;
+setTimeout(()=>{
+  c++;
+count.innerText=c;
+flag=false;
+},1000);
+
+    });
+  </script>
+</body>
+</html>

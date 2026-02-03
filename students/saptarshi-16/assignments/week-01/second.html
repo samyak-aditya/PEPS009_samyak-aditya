@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<body>
+  <h1>Count Characters</h1>
+  <br><br>
+  <textarea id="text"></textarea>
+  <br><br>
+ <p id="char-count">0 / 100</p>
+ <script>
+  let text= document.getElementById('text');
+  let count = document.getElementById('char-count');
+  text.addEventListener("input",(e)=>{
+    let charactercount = e.target.value;
+    if(charactercount.length<=100){
+      count.innerText=charactercount.length;
+      text.style.color="black";
+    }else{
+      text.style.color="red";
+      count.innerText=charactercount.length;
+    }
+    
+  })
+ </script>
+</body>
+</html>
