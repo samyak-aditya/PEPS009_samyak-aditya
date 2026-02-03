@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+  <head>
+
+  
+  </head>
+  <body>
+    <textarea id="text"></textarea>
+    <p id="char-count" >0 / 100</p>
+
+    <script>
+      const Input = document.getElementById("text");
+      const output = document.getElementById("char-count")
+
+      Input.addEventListener('input',()=>{
+
+          let charCount=Input.value.length
+  
+          output.innerText= `${charCount}/100`;
+
+          if(Input.value.length>100){
+            output.style.color="red";
+          }else{
+            output.style.color="black"
+          }
+        
+      })
+
+    </script>
+
+
+
+  </body>
+
+
+
+  </html>
