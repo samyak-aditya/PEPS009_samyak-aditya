@@ -1,0 +1,24 @@
+<textarea id="text"></textarea>
+<p id="char-count">0 / 100</p>
+
+<script>
+  const textarea = document.getElementById("text");
+  const counter = document.getElementById("char-count");
+  const Limit = 100;
+
+  textarea.addEventListener("input",  ()=> {
+    const char = textarea.value.length;
+
+    counter.innerText = `${char} / ${Limit}`;
+
+
+
+    if (char > Limit) {
+      counter.style.color = "red";
+    } else {
+      counter.style.color = "green";
+    }
+
+
+  });
+</script>

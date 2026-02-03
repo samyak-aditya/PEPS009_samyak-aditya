@@ -1,0 +1,34 @@
+<button id="btn">Click</button>
+<p id="count">0</p>
+
+<script>
+  function clickCounter() {
+
+    let c = 0;
+    let block = false;
+
+    return function () {
+
+      if (block == true) {
+        return;
+      }
+
+      c = c + 1;
+
+      document.getElementById("count").innerText = c;
+
+      block = true;
+
+      setTimeout(function () {
+        block = false;
+      }, 1000);
+
+    };
+  }
+
+  let btn = document.getElementById("btn");
+
+  let fun = clickCounter();
+
+  btn.addEventListener("click", fun);
+</script>
