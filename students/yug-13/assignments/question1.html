@@ -1,0 +1,78 @@
+<!-- 
+
+Question 1: Throttled Click Counter (Medium Level)
+Problem Statement
+
+You are given a button and a paragraph element.
+Implement a throttled click counter using JavaScript.
+
+Requirements
+
+The count should increase when the button is clicked.
+
+Only one click per second should be counted. //extra points
+
+Any extra clicks within the same 1-second window must be ignored. // extra points
+
+The UI should always display the correct count value.
+
+Starter HTML
+<button id="btn">Click</button>
+<p id="count">0</p>
+
+Constraints
+
+You must use setTimeout.
+
+You must use a closure to manage state.
+
+Do not use global variables.
+
+Do not use inline event handlers (onclick).
+
+Notes
+
+The button should remain clickable, but extra clicks should not affect the count.
+
+The solution should demonstrate proper control over execution timing.
+ -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Document</title>
+</head>
+<body>
+
+<h1>count:</h1>
+<h2 id="c">0</h2>
+<button id="btn">click</button>
+
+<script>
+  const btn = document.getElementById("btn");
+  const d = document.getElementById("c");
+
+  function counter() {
+    let count = 0;
+    let f = false;
+
+    return function () {
+      if (f) return;
+
+      count++;
+      d.textContent = count;
+
+      f = true;
+
+      setTimeout(() => {
+        f = false;
+      }, 1000);
+    };
+  }
+  const cc = counter();
+
+  btn.addEventListener("click", cc);
+</script>
+
+</body>
+</html>
